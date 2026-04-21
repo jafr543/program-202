@@ -21,21 +21,10 @@ short daysinMonth(short month,short year)
     if(month<1 || month>12)
     return 0;
 
-    if(month==2)
-    {
-        return IsLeapyear(year)? 29 : 28;
-    }
+    short arr31[12]={31,28,31,30,31,30,31,31,30,31,30,31};
 
-    short arr31[7]={1,3,5,7,8,10,12};
-    for(short i=0;i<7;i++)
-    {
-        if(arr31[i]==month)
-        {
-            return 31;
-        }
-    }
+    return (month==2)? (IsLeapyear(year)? 29 : 28) : (month=arr31[month-1]);
 
-   return 30;
 }
 
 short Hoursinyear(short month,short year)
